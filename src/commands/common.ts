@@ -1,4 +1,4 @@
-type CommandHandler = (cmdName: string, ...args: string[]) => void;
+type CommandHandler = (cmdName: string, ...args: string[]) => Promise<void>;
 
 export type CommandsRegistry = {
   [key: string]: CommandHandler;
@@ -12,7 +12,7 @@ export function registerCommand(
   registry[cmdName] = handler;
 }
 
-export function runCommand(
+export async function runCommand(
   registry: CommandsRegistry,
   cmdName: string,
   ...args: string[]
@@ -21,5 +21,5 @@ export function runCommand(
     throw new Error(`command ${cmdName} not found`);
   }
 
-  registry[cmdName](cmdName, ...args);
+  await registry[cmdName](cmdName, ...args);
 }

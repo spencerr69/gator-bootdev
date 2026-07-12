@@ -4,11 +4,17 @@ import {
   registerCommand,
   runCommand,
 } from "./commands/common";
-import { handlerLogin } from "./commands/login";
+import { handleLogin } from "./commands/login";
+import { handleRegister } from "./commands/register";
+import { handleReset } from "./commands/reset";
+import { handleUsers } from "./commands/users";
 
-function main() {
+async function main() {
   const registry: CommandsRegistry = {};
-  registerCommand(registry, "login", handlerLogin);
+  registerCommand(registry, "login", handleLogin);
+  registerCommand(registry, "register", handleRegister);
+  registerCommand(registry, "reset", handleReset);
+  registerCommand(registry, "users", handleUsers);
 
   const [cmdName, ...args] = process.argv.slice(2);
   if (!cmdName) {
@@ -16,7 +22,7 @@ function main() {
     process.exit(1);
   }
   try {
-    runCommand(registry, cmdName, ...args);
+    await runCommand(registry, cmdName, ...args);
   } catch (err) {
     if (err instanceof Error) {
       console.error(`Error running command ${cmdName}: ${err.message}`);
@@ -25,5 +31,7 @@ function main() {
     }
     process.exit(1);
   }
+
+  process.exit(0);
 }
-main();
+await main();
