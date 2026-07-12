@@ -1,4 +1,5 @@
 import * as process from "node:process";
+import { handleAgg } from "./commands/agg";
 import {
   CommandsRegistry,
   registerCommand,
@@ -15,6 +16,7 @@ async function main() {
   registerCommand(registry, "register", handleRegister);
   registerCommand(registry, "reset", handleReset);
   registerCommand(registry, "users", handleUsers);
+  registerCommand(registry, "agg", handleAgg);
 
   const [cmdName, ...args] = process.argv.slice(2);
   if (!cmdName) {
