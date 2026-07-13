@@ -1,6 +1,7 @@
 import * as process from "node:process";
 import { handleAddFeed } from "./commands/addfeed";
 import { handleAgg } from "./commands/agg";
+import { handleBrowse } from "./commands/browse";
 import {
   CommandsRegistry,
   middlewareLoggedIn,
@@ -28,6 +29,7 @@ async function main() {
   registerCommand(registry, "follow", middlewareLoggedIn(handleFollow));
   registerCommand(registry, "following", middlewareLoggedIn(handleFollowing));
   registerCommand(registry, "unfollow", middlewareLoggedIn(handleUnfollow));
+  registerCommand(registry, "browse", middlewareLoggedIn(handleBrowse));
 
   const [cmdName, ...args] = process.argv.slice(2);
   if (!cmdName) {
