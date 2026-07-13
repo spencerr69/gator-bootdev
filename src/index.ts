@@ -1,13 +1,19 @@
 import * as process from "node:process";
+import { handleAddFeed } from "./commands/addfeed";
 import { handleAgg } from "./commands/agg";
 import {
   CommandsRegistry,
+  middlewareLoggedIn,
   registerCommand,
   runCommand,
 } from "./commands/common";
+import { handleFeeds } from "./commands/feeds";
+import { handleFollow } from "./commands/follow";
+import { handleFollowing } from "./commands/following";
 import { handleLogin } from "./commands/login";
 import { handleRegister } from "./commands/register";
 import { handleReset } from "./commands/reset";
+import { handleUnfollow } from "./commands/unfollow";
 import { handleUsers } from "./commands/users";
 
 async function main() {
@@ -17,6 +23,11 @@ async function main() {
   registerCommand(registry, "reset", handleReset);
   registerCommand(registry, "users", handleUsers);
   registerCommand(registry, "agg", handleAgg);
+  registerCommand(registry, "addfeed", middlewareLoggedIn(handleAddFeed));
+  registerCommand(registry, "feeds", handleFeeds);
+  registerCommand(registry, "follow", middlewareLoggedIn(handleFollow));
+  registerCommand(registry, "following", middlewareLoggedIn(handleFollowing));
+  registerCommand(registry, "unfollow", middlewareLoggedIn(handleUnfollow));
 
   const [cmdName, ...args] = process.argv.slice(2);
   if (!cmdName) {

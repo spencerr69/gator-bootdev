@@ -5,6 +5,8 @@ export async function handleUsers(cmdName: string, ...args: string[]) {
   const users = await getUsers();
   const currentUser = readConfig().currentUserName;
   users.forEach((user) =>
-    console.log(`* ${user.name}${user.name === currentUser && " (current)"}`),
+    console.log(
+      `* ${user.name}${user.name === currentUser ? " (current)" : ""}`,
+    ),
   );
 }

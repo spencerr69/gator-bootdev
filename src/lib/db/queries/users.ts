@@ -13,7 +13,7 @@ export async function getUser(name: string) {
 }
 
 export async function truncateUsers() {
-  await db.execute("TRUNCATE TABLE users");
+  await db.execute("TRUNCATE TABLE users CASCADE");
   console.log("Reset all users lol");
 }
 

@@ -8,6 +8,20 @@
       "when": 1783860308818,
       "tag": "0000_lively_leopardon",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1783899295449,
+      "tag": "0001_fixed_krista_starr",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1783901115360,
+      "tag": "0002_short_scorpion",
+      "breakpoints": true
     }
   ]
 }
