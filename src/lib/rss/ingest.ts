@@ -1,4 +1,5 @@
 import { XMLParser } from "fast-xml-parser";
+import { getNextFeedToFetch, markFeedFetched } from "../db/queries/feeds";
 
 type RSSFeed = {
   channel: {
@@ -26,14 +27,17 @@ export async function fetchFeed(feedURL: string) {
     );
   const text = await feed.text();
 
-  const parser = new XMLParser({ processEntities: false });
+  const parser = new XMLParser({
+    processEntities: false,
+    maxNestedTags: 10000,
+  });
   const maybeFeed = parser.parse(text);
   const actualFeed = verifyFeed(maybeFeed);
   return actualFeed;
 }
 
 const verifyFeed = (feed: any): RSSFeed => {
-  if (!feed.rss.channel) throw new Error("missing channel");
+  if (!feed.rss?.channel) throw new Error("missing channel");
 
   const channel = feed.rss.channel;
 
@@ -70,3 +74,17 @@ const verifyFeed = (feed: any): RSSFeed => {
     },
   } as RSSFeed;
 };
+
+export async function scrapeFeeds() {
+  const nextFeed = await getNextFeedToFetch();
+  if (!nextFeed) return;
+  const actualFeed = await fetchFeed(nextFeed.url);
+  await markFeedFetched(nextFeed.id);
+
+  console.log(
+    `scraped ${actualFeed.channel.title} (${actualFeed.channel.link})`,
+  );
+  actualFeed.channel.item.forEach((item) => {
+    console.log(`\t* ${item.title}`);
+  });
+}
